@@ -84,8 +84,14 @@ Third-party images record a human-readable tag **plus** an immutable digest:
 | `docker.gitea.com/gitea` | 1.26.1 | Gitea chart primary/init image |
 | `sonarqube` | 26.5.0.122743-community | SonarQube Community Build |
 | `ghcr.io/kyverno/readiness-checker` | v1.18.1 | Kyverno chart test/cleanup hooks |
-| `ghcr.io/digiorg/core-portal` | `ghcr.io/digiorg/core-portal:a21f3e7@sha256:57312d346e27e87d72d17ebcf478827bb24d1c0a45ce9a49f5aa63fddcbb5593` | Backstage — Issue #301, reviewed core-portal PR #12 product commit `5fc1357107dd888c1fddab0cff31b51291ffcef9`; authoritative merge commit `a21f3e787250c9199e7a4ab7e9495fe1a1f424ac` published by exact-head push run 31272571743; anonymous GHCR OCI header digest and raw manifest sha256 independently verified 2026-08-08 |
+| `ghcr.io/digiorg/core-portal` | `ghcr.io/digiorg/core-portal:adc5497@sha256:cf5c27af6a562abcd2bb5e691a83f394fd7b94e181fb3348df11191ff605072e` | Backstage — Issue #386, [PR #14](https://github.com/digiorg/core-portal/pull/14) reviewed candidate `801c76a03511d42ff3af83aee8c27ec5dbff8316`, merged as `adc549786826c0d09877ed73719a1993f6e41a6d`; [publish run 46154664357](https://github.com/digiorg/core-portal/actions/runs/46154664357). GHCR OCI index and linux/amd64 and linux/arm64 manifest and config digests verified 2026-11-28; both image revision labels identify the merge commit. |
 | `ghcr.io/digiorg/core-landingpage` | 32a6777 | Landing page (release tag + digest, was `main`) |
+
+The previous Backstage pin addressed Issue #301 via PR #12: product commit
+`5fc1357107dd888c1fddab0cff31b51291ffcef9`, merge
+`a21f3e787250c9199e7a4ab7e9495fe1a1f424ac`, and publish run 31272571743;
+its GHCR OCI header and raw manifest SHA-256 were verified 2026-08-08.
+The new pin does not by itself establish deployment or runtime acceptance.
 
 ### Tier-1 DigiOrg-built images (allow-listed, kind-loaded)
 

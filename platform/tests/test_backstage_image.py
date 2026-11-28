@@ -7,13 +7,11 @@
 ``c74fe7c``/``b77e94a``) were added. Pinning it explained why the deployed UI
 looked unstyled/uncustomized.
 
-``5fc1357107dd888c1fddab0cff31b51291ffcef9`` is core-portal PR #12's
-reviewed Issue #301 product commit. Merge commit
-``a21f3e787250c9199e7a4ab7e9495fe1a1f424ac`` was built and published by
-push run 31272571743 as SHA tag ``a21f3e7``.
-On 2026-08-08, the anonymous GHCR OCI header and raw manifest sha256
-independently resolved to the digest below. The OCI index includes linux/amd64
-and linux/arm64 images plus unknown/unknown attestations.
+The current Issue #386 producer candidate ``801c76a03511d42ff3af83aee8c27ec5dbff8316``
+was merged in core-portal PR #14 as ``adc549786826c0d09877ed73719a1993f6e41a6d``
+and published by push run 46154664357. On 2026-11-28 the GHCR OCI index and
+linux/amd64 and linux/arm64 manifest/config digests were verified; both image
+revision labels identify that canonical merge.
 
 Pure python3 + PyYAML, no cluster/network access::
 
@@ -29,17 +27,16 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DEPLOYMENT = os.path.join(REPO_ROOT, "platform", "base", "backstage", "deployment.yaml")
 VERSIONS_DOC = os.path.join(REPO_ROOT, "docs", "guides", "platform-versions.md")
 
-# Independently resolved from the anonymous GHCR OCI header and raw manifest
-# on 2026-08-08, and cross-checked against core-portal PR #12's reviewed
-# product commit, authoritative merge commit, and exact-head publish run.
+# GHCR OCI index and linux/amd64 + linux/arm64 manifest/config digests
+# verified 2026-11-28 against PR #14's canonical merge and publish run.
 EXPECTED_IMAGE = (
-    "ghcr.io/digiorg/core-portal:a21f3e7"
-    "@sha256:57312d346e27e87d72d17ebcf478827bb24d1c0a45ce9a49f5aa63fddcbb5593"
+    "ghcr.io/digiorg/core-portal:adc5497"
+    "@sha256:cf5c27af6a562abcd2bb5e691a83f394fd7b94e181fb3348df11191ff605072e"
 )
 INITIAL_SCAFFOLD_COMMIT = "48d262e"
-PRODUCT_COMMIT = "5fc1357107dd888c1fddab0cff31b51291ffcef9"
-MERGE_COMMIT = "a21f3e787250c9199e7a4ab7e9495fe1a1f424ac"
-PUBLISH_RUN = "31272571743"
+PRODUCT_COMMIT = "801c76a03511d42ff3af83aee8c27ec5dbff8316"
+MERGE_COMMIT = "adc549786826c0d09877ed73719a1993f6e41a6d"
+PUBLISH_RUN = "46154664357"
 
 
 def _backstage_container():
@@ -73,10 +70,13 @@ class BackstageImageProvenanceTest(unittest.TestCase):
             EXPECTED_IMAGE,
             "Issue #301",
             "PR #12",
+            "Issue #386",
+            "PR #14",
             PRODUCT_COMMIT,
             MERGE_COMMIT,
             PUBLISH_RUN,
             "2026-08-08",
+            "2026-11-28",
         ):
             self.assertIn(provenance, doc)
 

@@ -84,7 +84,7 @@ spec:
               readOnly: true
       containers:
         - name: backstage
-          image: ghcr.io/digiorg/core-portal:a21f3e7@sha256:57312d346e27e87d72d17ebcf478827bb24d1c0a45ce9a49f5aa63fddcbb5593
+          image: ghcr.io/digiorg/core-portal:adc5497@sha256:cf5c27af6a562abcd2bb5e691a83f394fd7b94e181fb3348df11191ff605072e
           imagePullPolicy: Always
           ports:
             - containerPort: 7007
