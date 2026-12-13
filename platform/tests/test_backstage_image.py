@@ -7,9 +7,9 @@
 ``c74fe7c``/``b77e94a``) were added. Pinning it explained why the deployed UI
 looked unstyled/uncustomized.
 
-The current Issue #386 producer candidate ``801c76a03511d42ff3af83aee8c27ec5dbff8316``
-was merged in core-portal PR #14 as ``adc549786826c0d09877ed73719a1993f6e41a6d``
-and published by push run 46154664357. On 2026-11-28 the GHCR OCI index and
+The current Issue #389 producer candidate ``1f534286d9ff353a9e83efc6d9a9de07a29d7b96``
+was merged in core-portal PR #15 as ``73f9bde891d6708692698e6d339e30c178b146a5``
+and published by push run 49132561194. On 2026-12-13 the GHCR OCI index and
 linux/amd64 and linux/arm64 manifest/config digests were verified; both image
 revision labels identify that canonical merge.
 
@@ -28,15 +28,15 @@ DEPLOYMENT = os.path.join(REPO_ROOT, "platform", "base", "backstage", "deploymen
 VERSIONS_DOC = os.path.join(REPO_ROOT, "docs", "guides", "platform-versions.md")
 
 # GHCR OCI index and linux/amd64 + linux/arm64 manifest/config digests
-# verified 2026-11-28 against PR #14's canonical merge and publish run.
+# verified 2026-12-13 against PR #15's canonical merge and publish run.
 EXPECTED_IMAGE = (
-    "ghcr.io/digiorg/core-portal:adc5497"
-    "@sha256:cf5c27af6a562abcd2bb5e691a83f394fd7b94e181fb3348df11191ff605072e"
+    "ghcr.io/digiorg/core-portal:73f9bde"
+    "@sha256:851c8ef959b72dad8041d1f272b87b459ffc471867943789c86f50d8f34f3953"
 )
 INITIAL_SCAFFOLD_COMMIT = "48d262e"
-PRODUCT_COMMIT = "801c76a03511d42ff3af83aee8c27ec5dbff8316"
-MERGE_COMMIT = "adc549786826c0d09877ed73719a1993f6e41a6d"
-PUBLISH_RUN = "46154664357"
+PRODUCT_COMMIT = "1f534286d9ff353a9e83efc6d9a9de07a29d7b96"
+MERGE_COMMIT = "73f9bde891d6708692698e6d339e30c178b146a5"
+PUBLISH_RUN = "49132561194"
 
 
 def _backstage_container():
@@ -72,6 +72,12 @@ class BackstageImageProvenanceTest(unittest.TestCase):
             "PR #12",
             "Issue #386",
             "PR #14",
+            "Issue #389",
+            "PR #15",
+            "801c76a03511d42ff3af83aee8c27ec5dbff8316",
+            "adc549786826c0d09877ed73719a1993f6e41a6d",
+            "46154664357",
+            "2026-12-13",
             PRODUCT_COMMIT,
             MERGE_COMMIT,
             PUBLISH_RUN,
