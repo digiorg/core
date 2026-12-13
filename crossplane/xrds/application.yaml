@@ -50,7 +50,20 @@ spec:
                   type: array
                   items:
                     type: object
-                    required: [name, image, port]
+                    required: [name, port]
+                    anyOf:
+                      - required: [build]
+                        properties:
+                          build:
+                            required: [enabled]
+                            properties:
+                              enabled:
+                                enum: [true]
+                      - required: [image]
+                        properties:
+                          image:
+                            minLength: 1
+                            pattern: '^[^\x09-\x0D\x20]+$'
                     properties:
                       name:
                         type: string
