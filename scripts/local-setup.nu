@@ -191,9 +191,29 @@ def "main bootstrap" [] {
     # bootstrap and prevents hook containers from starting (issue #279).
     print "1.2 Setting KinD node runtime limits..."
     let kind_node = $"($CLUSTER_NAME)-control-plane"
-    docker exec $kind_node sysctl -w vm.max_map_count=262144
-    docker exec $kind_node sysctl -w fs.inotify.max_user_instances=8192
-    docker exec $kind_node sysctl -w fs.inotify.max_user_watches=1048576
+    for assignment in [
+        "vm.max_map_count=262144"
+        "fs.inotify.max_user_instances=8192"
+        "fs.inotify.max_user_watches=1048576"
+    ] {
+        let parts = ($assignment | split row "=")
+        let key = $parts.0
+        let minimum = ($parts.1 | into int)
+        let current = (docker exec $kind_node sysctl -n $key | complete)
+        if $current.exit_code != 0 {
+            error make {msg: $"Unable to read ($key): ($current.stderr)"}
+        }
+        let value = ($current.stdout | str trim)
+        if not ($value =~ '^[0-9]{1,18}$') {
+            error make {msg: $"Invalid value for ($key): ($value)"}
+        }
+        if ($value | into int) < $minimum {
+            let result = (docker exec $kind_node sysctl -w $assignment | complete)
+            if $result.exit_code != 0 {
+                error make {msg: $"Unable to set ($key): ($result.stderr)"}
+            }
+        }
+    }
     print $"(ansi green)✓ KinD node runtime limits configured(ansi reset)"
     
     # 3. Install Gateway API CRDs
