@@ -7,11 +7,11 @@
 ``c74fe7c``/``b77e94a``) were added. Pinning it explained why the deployed UI
 looked unstyled/uncustomized.
 
-The current Issue #389 producer candidate ``1f534286d9ff353a9e83efc6d9a9de07a29d7b96``
-was merged in core-portal PR #15 as ``73f9bde891d6708692698e6d339e30c178b146a5``
-and published by push run 49132561194. On 2026-12-13 the GHCR OCI index and
-linux/amd64 and linux/arm64 manifest/config digests were verified; both image
-revision labels identify that canonical merge.
+The Issue #391 S6 producer candidate ``90b3e0bf8a9272475d5584fbdc887e5da467641c``
+was merged in core-portal PR #16 as ``f48523c4c53166fa7ad2f0214828b81160f44cf0``
+and published by push run 50160262270. The GHCR OCI index and linux/amd64
+and linux/arm64 manifest/config digests were verified; both image revision
+labels identify that canonical merge.
 
 Pure python3 + PyYAML, no cluster/network access::
 
@@ -28,15 +28,15 @@ DEPLOYMENT = os.path.join(REPO_ROOT, "platform", "base", "backstage", "deploymen
 VERSIONS_DOC = os.path.join(REPO_ROOT, "docs", "guides", "platform-versions.md")
 
 # GHCR OCI index and linux/amd64 + linux/arm64 manifest/config digests
-# verified 2026-12-13 against PR #15's canonical merge and publish run.
+# verified against PR #16's canonical merge and publish run.
 EXPECTED_IMAGE = (
-    "ghcr.io/digiorg/core-portal:73f9bde"
-    "@sha256:851c8ef959b72dad8041d1f272b87b459ffc471867943789c86f50d8f34f3953"
+    "ghcr.io/digiorg/core-portal:f48523c"
+    "@sha256:7c50433c5631a51fbc6ee5a69418a8fadf94350a0cbf787dd83770be5747cd2f"
 )
 INITIAL_SCAFFOLD_COMMIT = "48d262e"
-PRODUCT_COMMIT = "1f534286d9ff353a9e83efc6d9a9de07a29d7b96"
-MERGE_COMMIT = "73f9bde891d6708692698e6d339e30c178b146a5"
-PUBLISH_RUN = "49132561194"
+PRODUCT_COMMIT = "90b3e0bf8a9272475d5584fbdc887e5da467641c"
+MERGE_COMMIT = "f48523c4c53166fa7ad2f0214828b81160f44cf0"
+PUBLISH_RUN = "50160262270"
 
 
 def _backstage_container():
@@ -74,6 +74,11 @@ class BackstageImageProvenanceTest(unittest.TestCase):
             "PR #14",
             "Issue #389",
             "PR #15",
+            "Issue #391",
+            "PR #16",
+            "1f534286d9ff353a9e83efc6d9a9de07a29d7b96",
+            "73f9bde891d6708692698e6d339e30c178b146a5",
+            "49132561194",
             "801c76a03511d42ff3af83aee8c27ec5dbff8316",
             "adc549786826c0d09877ed73719a1993f6e41a6d",
             "46154664357",
