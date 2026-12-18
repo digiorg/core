@@ -84,8 +84,10 @@ Third-party images record a human-readable tag **plus** an immutable digest:
 | `docker.gitea.com/gitea` | 1.26.1 | Gitea chart primary/init image |
 | `sonarqube` | 26.5.0.122743-community | SonarQube Community Build |
 | `ghcr.io/kyverno/readiness-checker` | v1.18.1 | Kyverno chart test/cleanup hooks |
-| `ghcr.io/digiorg/core-portal` | `ghcr.io/digiorg/core-portal:73f9bde@sha256:851c8ef959b72dad8041d1f272b87b459ffc471867943789c86f50d8f34f3953` | Backstage — Issue #389, [PR #15](https://github.com/digiorg/core-portal/pull/15) reviewed candidate `1f534286d9ff353a9e83efc6d9a9de07a29d7b96`, merged as `73f9bde891d6708692698e6d339e30c178b146a5`; [publish run 49132561194](https://github.com/digiorg/core-portal/actions/runs/49132561194). GHCR OCI index and linux/amd64 and linux/arm64 manifest and config digests verified 2026-12-13; both image revision labels identify the merge commit. |
+| `ghcr.io/digiorg/core-portal` | `ghcr.io/digiorg/core-portal:f48523c@sha256:7c50433c5631a51fbc6ee5a69418a8fadf94350a0cbf787dd83770be5747cd2f` | Backstage — Issue #391 S6, [PR #16](https://github.com/digiorg/core-portal/pull/16) reviewed candidate `90b3e0bf8a9272475d5584fbdc887e5da467641c`, merged as `f48523c4c53166fa7ad2f0214828b81160f44cf0`; [publish run 50160262270](https://github.com/digiorg/core-portal/actions/runs/50160262270). GHCR OCI index and linux/amd64 and linux/arm64 manifest and config digests verified; both image revision labels identify the merge commit. |
 | `ghcr.io/digiorg/core-landingpage` | 32a6777 | Landing page (release tag + digest, was `main`) |
+
+The previous Issue #389 pin, [PR #15](https://github.com/digiorg/core-portal/pull/15), reviewed candidate `1f534286d9ff353a9e83efc6d9a9de07a29d7b96`, merged as `73f9bde891d6708692698e6d339e30c178b146a5`; [publish run 49132561194](https://github.com/digiorg/core-portal/actions/runs/49132561194), pinned `ghcr.io/digiorg/core-portal:73f9bde@sha256:851c8ef959b72dad8041d1f272b87b459ffc471867943789c86f50d8f34f3953`. GHCR OCI index and linux/amd64 and linux/arm64 manifest and config digests verified 2026-12-13; both image revision labels identify the merge commit.
 
 The previous Backstage pin addressed Issue #386 via PR #14: reviewed candidate
 `801c76a03511d42ff3af83aee8c27ec5dbff8316`, merged as
