@@ -28,15 +28,15 @@ DEPLOYMENT = os.path.join(REPO_ROOT, "platform", "base", "backstage", "deploymen
 VERSIONS_DOC = os.path.join(REPO_ROOT, "docs", "guides", "platform-versions.md")
 
 # GHCR OCI index and linux/amd64 + linux/arm64 manifest/config digests
-# verified against PR #16's canonical merge and publish run.
+# verified against PR #17's canonical merge and publish run.
 EXPECTED_IMAGE = (
-    "ghcr.io/digiorg/core-portal:f48523c"
-    "@sha256:7c50433c5631a51fbc6ee5a69418a8fadf94350a0cbf787dd83770be5747cd2f"
+    "ghcr.io/digiorg/core-portal:83629df"
+    "@sha256:712b8a5a0773c6e1baaca61831fd8de44f729f0f64fe4aa0728b7c32b6545c01"
 )
 INITIAL_SCAFFOLD_COMMIT = "48d262e"
-PRODUCT_COMMIT = "90b3e0bf8a9272475d5584fbdc887e5da467641c"
-MERGE_COMMIT = "f48523c4c53166fa7ad2f0214828b81160f44cf0"
-PUBLISH_RUN = "50160262270"
+PRODUCT_COMMIT = "c0add7f3b1efb5fb6e9753e484bae3491aa8550d"
+MERGE_COMMIT = "83629df5b1675458a0e68a72968779225457e8fa"
+PUBLISH_RUN = "50548451463"
 
 
 def _backstage_container():
@@ -66,6 +66,9 @@ class BackstageImageProvenanceTest(unittest.TestCase):
             doc = fh.read()
         self.assertIn("core-portal", doc)
         self.assertNotIn("core-portal` | 48d262e", doc)
+        current_rows = [line for line in doc.splitlines() if line.startswith("| `ghcr.io/digiorg/core-portal` |")]
+        self.assertEqual(len(current_rows), 1)
+        self.assertIn(f"`{EXPECTED_IMAGE}`", current_rows[0])
         for provenance in (
             EXPECTED_IMAGE,
             "Issue #301",
@@ -76,6 +79,11 @@ class BackstageImageProvenanceTest(unittest.TestCase):
             "PR #15",
             "Issue #391",
             "PR #16",
+            "PR #17",
+            "90b3e0bf8a9272475d5584fbdc887e5da467641c",
+            "f48523c4c53166fa7ad2f0214828b81160f44cf0",
+            "50160262270",
+            "ghcr.io/digiorg/core-portal:f48523c@sha256:7c50433c5631a51fbc6ee5a69418a8fadf94350a0cbf787dd83770be5747cd2f",
             "1f534286d9ff353a9e83efc6d9a9de07a29d7b96",
             "73f9bde891d6708692698e6d339e30c178b146a5",
             "49132561194",
